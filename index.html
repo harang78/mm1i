@@ -1,14 +1,42 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" type="module" defer></script>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <header>
+            <h1>X Downloader</h1>
+            <p>플랫폼 X의 동영상, 사진, 오디오를 손쉽게 저장하세요.</p>
+        </header>
+        <main>
+            <form id="download-form">
+                <input type="text" id="url-input" placeholder="다운로드할 콘텐츠의 URL을 입력하세요..." required>
+                <button type="submit" id="download-button">
+                    <span class="button-text">다운로드</span>
+                    <span class="button-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3m0 14l-4-4m4 4l4-4M3 17h18"/></svg>
+                    </span>
+                </button>
+            </form>
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>미디어를 분석하고 있습니다...</p>
+            </div>
+            <section id="results-section" class="hidden">
+                <h2>다운로드 가능한 미디어</h2>
+                <div id="media-container">
+                    <!-- 미디어 아이템이 여기에 동적으로 추가됩니다. -->
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 X Downloader. 모든 권리 보유.</p>
+        </footer>
+    </div>
 </body>
 </html>
