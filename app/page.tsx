@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 const MIN_SPLIT = 18;
 const MAX_SPLIT = 82;
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbzfP1nbLlw0AXwhn5T6joTCiCatcCwKXFvd_vmhpXzRb0zVgpogicEIvy2i-PhnqtciUw/exec";
+  "https://script.google.com/macros/s/AKfycbwCdmbZad8vNUEzpMWQInKZkypTbz_JzyaRLYDHAfuGq0zSBq76ge8aDUc1WMe32WzLiw/exec";
 
 const trustStats = [
   { value: "1분", label: "평균 생성 시간" },
@@ -185,27 +185,8 @@ export default function Home() {
     setSubmitState(null);
 
     try {
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain",
-        },
-        body: JSON.stringify({ email: nextEmail, source: "landing-page" }),
-      });
-
-      // Google Apps Script with no-cors returns opaque response
-      // We assume success if no error thrown
-      if (response.type === "opaque") {
-        setSubmitState({
-          tone: "success",
-          message: "베타 신청이 완료되었습니다. 오픈 소식을 메일로 알려드릴게요.",
-        });
-        setEmail("");
-        setWaitlistCount((prev) => (prev !== null ? prev + 1 : 1));
-        return;
-      }
-
+      const signupUrl = `${GOOGLE_SCRIPT_URL}?action=signup&email=${encodeURIComponent(nextEmail)}`;
+      const response = await fetch(signupUrl);
       const payload = (await response.json().catch(() => null)) as
         | { status?: string; message?: string }
         | null;
