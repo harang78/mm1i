@@ -5,10 +5,9 @@ import {
   hasGoogleSheetsIntegration,
   isValidEmail,
   normalizeEmail,
+  shouldUseLocalFileStorage,
   syncBetaSignupToGoogleSheets,
 } from "@/lib/beta-signups";
-
-export const runtime = "nodejs";
 
 type BetaSignupPayload = {
   email?: unknown;
@@ -43,6 +42,34 @@ export async function POST(request: Request) {
 
   try {
     const record = buildBetaSignupRecord(email);
+
+    if (hasGoogleSheetsIntegration()) {
+      const remoteStatus = await syncBetaSignupToGoogleSheets(record);
+
+      if (remoteStatus === "duplicate") {
+        return NextResponse.json({
+          status: "duplicate",
+          message: "이미 신청된 이메일입니다. 같은 주소로 베타 안내를 보내드릴게요.",
+        });
+      }
+
+      if (shouldUseLocalFileStorage()) {
+        try {
+          await createLocalBetaSignup(record);
+        } catch (error) {
+          console.error("Local signup backup failed", error);
+        }
+      }
+
+      return NextResponse.json(
+        {
+          status: "created",
+          message: "베타 신청이 완료되었습니다. 오픈 소식을 메일로 알려드릴게요.",
+        },
+        { status: 201 },
+      );
+    }
+
     const localStatus = await createLocalBetaSignup(record);
 
     if (localStatus === "duplicate") {
@@ -50,21 +77,6 @@ export async function POST(request: Request) {
         status: "duplicate",
         message: "이미 신청된 이메일입니다. 같은 주소로 베타 안내를 보내드릴게요.",
       });
-    }
-
-    if (hasGoogleSheetsIntegration()) {
-      try {
-        const remoteStatus = await syncBetaSignupToGoogleSheets(record);
-
-        if (remoteStatus === "duplicate") {
-          return NextResponse.json({
-            status: "duplicate",
-            message: "이미 신청된 이메일입니다. 같은 주소로 베타 안내를 보내드릴게요.",
-          });
-        }
-      } catch (error) {
-        console.error("Google Sheets sync failed", error);
-      }
     }
 
     return NextResponse.json(

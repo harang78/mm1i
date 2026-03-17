@@ -1,6 +1,3 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-
 export type BetaSignupRecord = {
   email: string;
   createdAt: string;
@@ -9,14 +6,18 @@ export type BetaSignupRecord = {
 
 export type BetaSignupStatus = "created" | "duplicate";
 
-const STORAGE_FILE =
-  process.env.BETA_SIGNUP_STORAGE_PATH ??
-  path.join(process.cwd(), ".data", "beta-signups.json");
+type StorageModules = {
+  mkdir: typeof import("node:fs/promises").mkdir;
+  readFile: typeof import("node:fs/promises").readFile;
+  writeFile: typeof import("node:fs/promises").writeFile;
+  path: typeof import("node:path");
+};
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GOOGLE_SCRIPT_TIMEOUT_MS = 10000;
 
 let storageQueue = Promise.resolve();
+let storageModulesPromise: Promise<StorageModules> | null = null;
 
 export function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
@@ -28,6 +29,20 @@ export function isValidEmail(email: string) {
 
 export function hasGoogleSheetsIntegration() {
   return Boolean(process.env.BETA_SIGNUP_GOOGLE_SCRIPT_URL?.trim());
+}
+
+export function shouldUseLocalFileStorage() {
+  const explicitValue = process.env.BETA_SIGNUP_ENABLE_LOCAL_BACKUP?.trim().toLowerCase();
+
+  if (explicitValue === "true") {
+    return true;
+  }
+
+  if (explicitValue === "false") {
+    return false;
+  }
+
+  return !hasGoogleSheetsIntegration();
 }
 
 export function buildBetaSignupRecord(emailInput: string): BetaSignupRecord {
@@ -43,24 +58,53 @@ export function buildBetaSignupRecord(emailInput: string): BetaSignupRecord {
   };
 }
 
+async function getStorageModules(): Promise<StorageModules> {
+  if (!storageModulesPromise) {
+    storageModulesPromise = Promise.all([import("node:fs/promises"), import("node:path")]).then(
+      ([fsModule, pathModule]) => ({
+        mkdir: fsModule.mkdir,
+        readFile: fsModule.readFile,
+        writeFile: fsModule.writeFile,
+        path: (pathModule.default ?? pathModule) as typeof import("node:path"),
+      }),
+    );
+  }
+
+  return storageModulesPromise;
+}
+
+async function getStorageFilePath() {
+  const { path } = await getStorageModules();
+
+  return process.env.BETA_SIGNUP_STORAGE_PATH ?? path.join(process.cwd(), ".data", "beta-signups.json");
+}
+
 async function ensureStorageFile() {
-  await mkdir(path.dirname(STORAGE_FILE), { recursive: true });
+  const [{ mkdir, readFile, writeFile, path }, storageFile] = await Promise.all([
+    getStorageModules(),
+    getStorageFilePath(),
+  ]);
+
+  await mkdir(path.dirname(storageFile), { recursive: true });
 
   try {
-    await readFile(STORAGE_FILE, "utf8");
+    await readFile(storageFile, "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
       throw error;
     }
 
-    await writeFile(STORAGE_FILE, "[]\n", "utf8");
+    await writeFile(storageFile, "[]\n", "utf8");
   }
 }
 
 async function readSignups(): Promise<BetaSignupRecord[]> {
+  const { readFile } = await getStorageModules();
+  const storageFile = await getStorageFilePath();
+
   await ensureStorageFile();
 
-  const fileContent = await readFile(STORAGE_FILE, "utf8");
+  const fileContent = await readFile(storageFile, "utf8");
   if (!fileContent.trim()) {
     return [];
   }
@@ -85,7 +129,10 @@ async function readSignups(): Promise<BetaSignupRecord[]> {
 }
 
 async function writeSignups(records: BetaSignupRecord[]) {
-  await writeFile(STORAGE_FILE, JSON.stringify(records, null, 2) + "\n", "utf8");
+  const { writeFile } = await getStorageModules();
+  const storageFile = await getStorageFilePath();
+
+  await writeFile(storageFile, JSON.stringify(records, null, 2) + "\n", "utf8");
 }
 
 export async function getBetaSignupCount(): Promise<number> {
