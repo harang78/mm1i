@@ -1,0 +1,7 @@
+<svg width="900" height="700" viewBox="0 0 900 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="700" fill="#FAFAFA"/>
+  <rect x="90" y="90" width="720" height="400" rx="16" fill="#FFFFFF" stroke="#E5E5E8"/>
+  <rect x="170" y="280" width="560" height="130" rx="10" fill="#F5F5F7"/>
+  <rect x="90" y="520" width="720" height="90" rx="14" fill="#FFFFFF" stroke="#E7E7EA"/>
+  <text x="450" y="578" text-anchor="middle" fill="#444444" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="700">MINIMAL</text>
+</svg>

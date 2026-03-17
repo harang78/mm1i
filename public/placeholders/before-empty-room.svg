@@ -1,0 +1,8 @@
+<svg width="1400" height="1000" viewBox="0 0 1400 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="1000" fill="#F8F8FA"/>
+  <rect x="80" y="80" width="1240" height="580" rx="20" fill="#FCFCFD" stroke="#D7D7DE"/>
+  <rect x="80" y="680" width="1240" height="240" rx="20" fill="#EFEFF4"/>
+  <rect x="200" y="250" width="1000" height="350" rx="18" fill="#FFFFFF" stroke="#E2E2E8" stroke-dasharray="10 10"/>
+  <text x="700" y="500" text-anchor="middle" fill="#7A7A88" font-family="Inter, Arial, sans-serif" font-size="62" font-weight="600">EMPTY KOREAN LIVING ROOM</text>
+  <text x="700" y="580" text-anchor="middle" fill="#9A9AAA" font-family="Inter, Arial, sans-serif" font-size="40">BEFORE</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDFDFD"/>
+      <stop offset="100%" stop-color="#F2F5FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect x="120" y="120" width="1360" height="720" rx="24" fill="#F8FAFF" stroke="#D9E0F5"/>
+  <rect x="240" y="360" width="320" height="180" rx="20" fill="#E9EEFF"/>
+  <rect x="600" y="320" width="400" height="260" rx="22" fill="#FFFFFF" stroke="#DDE3F6"/>
+  <rect x="1060" y="370" width="300" height="180" rx="20" fill="#E7F6F2"/>
+  <rect x="240" y="880" width="1120" height="160" rx="20" fill="#FFFFFF" stroke="#E1E6F4"/>
+  <text x="800" y="980" text-anchor="middle" fill="#4F46E5" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700">BRIGHT LIVING ROOM PLACEHOLDER</text>
+</svg>

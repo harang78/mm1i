@@ -1,82 +1,36 @@
-# Neighborhood Lift MVP
+# Landing Starter
 
-Next.js(App Router, TypeScript) + Firebase(Web SDK modular) 기반 동네 운동 기록 & 3대 중량 랭킹 커뮤니티 MVP입니다.
+Next.js(App Router, TypeScript, Tailwind v4) 기반 랜딩페이지 시작 템플릿입니다.
 
-## Stack
+## 포함 구조
 
-- Next.js 16 (App Router)
-- TypeScript
-- Tailwind CSS v4
-- Firebase Web SDK (Auth, Firestore, Storage)
+- 단일 랜딩페이지(`app/page.tsx`)
+- 섹션형 기본 흐름: Hero / Problem / Features / Workflow / CTA
+- 반응형 레이아웃(모바일/데스크톱)
+- 배경 그래디언트 + 로드 애니메이션 기본 적용
 
-## Features
-
-- 이메일/비밀번호 로그인/회원가입
-- 프로필 관리: `nickname`, `gender(optional)`, `region`, `createdAt`
-- 운동 기록 업로드: `exerciseType`, `weight`, `comment`, `video(mp4 optional)`, `createdAt`, `region`, `userId`
-- 지역 피드: 내 `region` 기준 최신 기록 목록
-- 좋아요 토글 + 댓글 작성/조회
-- 지역 랭킹
-- 종목별 Top N: Bench / Squat / Dead
-- 3대 합 Top N (`maxBench + maxSquat + maxDead`)
-- Firestore/Storage 보안 규칙 포함
-
-## Firestore Collections
-
-- `users/{uid}`
-- `records/{recordId}`
-- `comments/{commentId}`
-- `likes/{recordId_uid}`
-
-## Local Run
-
-1. 의존성 설치
+## 로컬 실행
 
 ```bash
 npm install
-```
-
-2. 환경변수 준비
-
-```bash
-cp .env.local.example .env.local
-```
-
-`.env.local`에 Firebase Web App 설정값을 채워주세요.
-
-3. 개발 서버 실행
-
-```bash
 npm run dev
 ```
 
 브라우저: `http://localhost:3000`
 
-## Seed (Optional)
+## 베타 신청 저장
 
-`SEED_EMAIL`, `SEED_PASSWORD`를 `.env.local`에 입력한 뒤 실행:
+- 랜딩 폼은 `/api/beta-signups`로 제출됩니다.
+- 기본 저장 경로는 `/.data/beta-signups.json`입니다.
+- 다른 경로를 쓰려면 `BETA_SIGNUP_STORAGE_PATH` 환경변수를 설정하면 됩니다.
+- 동일한 이메일은 중복 저장하지 않습니다.
 
-```bash
-npm run seed
-```
+## 커스터마이징 포인트
 
-- 해당 계정으로 로그인하여 `users` 문서를 보정하고
-- 샘플 `records` 데이터를 생성합니다.
+1. 카피 수정: `app/page.tsx`
+2. 색상/타이포/간격: `app/globals.css`
+3. 메타데이터: `app/layout.tsx`
 
-## Security Rules
+## 현재 목적
 
-- Firestore rules: `firestore.rules`
-- Storage rules: `storage.rules`
-- Firestore indexes: `firestore.indexes.json`
-
-Firebase CLI 사용 시:
-
-```bash
-firebase deploy --only firestore:rules,firestore:indexes,storage
-```
-
-## Notes
-
-- 영상은 mp4만 허용, 최대 20MB 제한
-- Storage 경로: `records/{region}/{uid}/{filename}`
-- 랭킹은 `users` 문서의 `maxBench`, `maxSquat`, `maxDead`, `total3` 필드 기반으로 조회
+기존 기능성 MVP(인증/DB/업로드/랭킹)를 제거하고, 랜딩페이지 제작에 집중된 기본 틀로 재구성한 상태입니다.

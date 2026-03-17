@@ -1,0 +1,16 @@
+<svg width="1400" height="1000" viewBox="0 0 1400 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF1FF"/>
+      <stop offset="100%" stop-color="#F8F3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="1000" fill="url(#a)"/>
+  <rect x="80" y="80" width="1240" height="580" rx="20" fill="#FFFFFF" stroke="#D8DDF2"/>
+  <rect x="80" y="680" width="1240" height="240" rx="20" fill="#E9EDFF"/>
+  <rect x="180" y="360" width="360" height="180" rx="16" fill="#DCE4FF"/>
+  <rect x="580" y="300" width="440" height="260" rx="18" fill="#FFFFFF" stroke="#D6DCF3"/>
+  <rect x="1060" y="350" width="180" height="190" rx="14" fill="#E4F6EC"/>
+  <text x="700" y="850" text-anchor="middle" fill="#4F46E5" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700">AI STAGED LIVING ROOM</text>
+  <text x="700" y="920" text-anchor="middle" fill="#6C63E7" font-family="Inter, Arial, sans-serif" font-size="36">AFTER</text>
+</svg>
