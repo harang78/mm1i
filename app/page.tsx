@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 const MIN_SPLIT = 18;
 const MAX_SPLIT = 82;
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyxrxAIdTj66w8mOTETjIPaTrgL6bzlMUgwE6q-waqXjzDi7oJVSbek-sYTE2_aLk020w/exec";
+  "https://script.google.com/macros/s/AKfycbzfP1nbLlw0AXwhn5T6joTCiCatcCwKXFvd_vmhpXzRb0zVgpogicEIvy2i-PhnqtciUw/exec";
 
 const trustStats = [
   { value: "1분", label: "평균 생성 시간" },
