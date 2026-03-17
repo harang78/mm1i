@@ -11,6 +11,8 @@ import { useEffect, useState } from "react";
 
 const MIN_SPLIT = 18;
 const MAX_SPLIT = 82;
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbyxrxAIdTj66w8mOTETjIPaTrgL6bzlMUgwE6q-waqXjzDi7oJVSbek-sYTE2_aLk020w/exec";
 
 const trustStats = [
   { value: "1분", label: "평균 생성 시간" },
@@ -93,7 +95,7 @@ export default function Home() {
   const [waitlistCount, setWaitlistCount] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/beta-signups/count")
+    fetch(`${GOOGLE_SCRIPT_URL}?action=count`)
       .then((res) => res.json())
       .then((data: { count?: number }) => {
         if (typeof data.count === "number") {
@@ -183,27 +185,41 @@ export default function Home() {
     setSubmitState(null);
 
     try {
-      const response = await fetch("/api/beta-signups", {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "text/plain",
         },
-        body: JSON.stringify({ email: nextEmail }),
+        body: JSON.stringify({ email: nextEmail, source: "landing-page" }),
       });
+
+      // Google Apps Script with no-cors returns opaque response
+      // We assume success if no error thrown
+      if (response.type === "opaque") {
+        setSubmitState({
+          tone: "success",
+          message: "베타 신청이 완료되었습니다. 오픈 소식을 메일로 알려드릴게요.",
+        });
+        setEmail("");
+        setWaitlistCount((prev) => (prev !== null ? prev + 1 : 1));
+        return;
+      }
 
       const payload = (await response.json().catch(() => null)) as
         | { status?: string; message?: string }
         | null;
 
-      if (!response.ok) {
+      const tone = payload?.status === "duplicate" ? "duplicate" :
+                   payload?.status === "created" ? "success" : "error";
+
+      if (tone === "error") {
         setSubmitState({
           tone: "error",
           message: payload?.message ?? "베타 신청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
         });
         return;
       }
-
-      const tone = payload?.status === "duplicate" ? "duplicate" : "success";
 
       setSubmitState({
         tone,
